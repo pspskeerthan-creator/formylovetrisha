@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TRISHA</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9fc5, #ffd6e6);
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 28px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  text-align: center;
+  max-width: 520px;
+  width: 90%;
+  position: relative;
+  animation: slideIn 0.7s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.slide-out {
+  animation: slideOut 0.6s ease forwards;
+}
+
+@keyframes slideOut {
+  to { opacity: 0; transform: translateX(-80px); }
+}
+
+h1 {
+  color: #ff3b6f;
+  font-size: 30px;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: #ff3b6f;
+  color: white;
+}
+
+.big-pic {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 22px;
+  margin: 20px 0;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="lovers-rock.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>TRISHA 💗</h1>
+  <p>I WAS WONDERING SOMETHING REALLY IMPORTANT...</p>
+  <p><strong>WILL YOU BE MY VALENTINE? 🥺</strong></p>
+  <button onclick="next()">YES</button>
+</div>
+
+<script>
+const card = document.getElementById("card");
+let step = 0;
+
+const pages = [
+  `
+    <h1>REALLY? 🥺💗</h1>
+    <button onclick="next()">YES</button>
+  `,
+  `
+    <img src="pic1.jpg" class="big-pic">
+    <p>THIS IS ONE OF MY FAVORITE MEMORIES 💗</p>
+    <p>I LOVE YOUR SMILE MWAH</p>
+    <button onclick="next()">YES</button>
+  `,
+  `
+    <h1>YOU MAKE EVERYTHING BETTER 🥺</h1>
+    <button onclick="next()">YES</button>
+  `,
+  `
+    <img src="pic3.jpg" class="big-pic">
+    <p>YOU MEAN EVERYTHING TO ME 🥺</p>
+    <button onclick="next()">YES</button>
+  `,
+  `
+    <h1>I LOVE YOU SO MUCH MY BABY💗💗💗</h1>
+    <button onclick="restart()">RESTART</button>
+  `
+];
+
+function next() {
+  card.classList.add("slide-out");
+  setTimeout(() => {
+    card.classList.remove("slide-out");
+    card.innerHTML = pages[step];
+    step++;
+  }, 600);
+}
+
+function restart() {
+  step = 0;
+  card.classList.add("slide-out");
+  setTimeout(() => {
+    card.classList.remove("slide-out");
+    card.innerHTML = `
+      <h1>TRISHA 💗</h1>
+      <p>I WAS WONDERING SOMETHING REALLY IMPORTANT...</p>
+      <p><strong>WILL YOU BE MY VALENTINE? 🥺</strong></p>
+      <button onclick="next()">YES</button>
+    `;
+  }, 600);
+}
+</script>
+
+</body>
+</html>
